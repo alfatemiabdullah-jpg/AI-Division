@@ -1,584 +1,86 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08130f">
-  <meta name="description" content="Abdullah AI — مساحة ذكية للتعلّم والكتابة والتفكير والإبداع.">
-  <title>Abdullah AI — مساحة أفكارك الذكية</title>
-  <link rel="icon" type="image/svg+xml" href="/icon.svg">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <style>
-    :root{color-scheme:dark;--bg:#08130f;--panel:#0d1b14;--panel-2:#11231a;--panel-3:#172c21;--line:#20392b;--text:#edf7ef;--muted:#9aafa0;--muted-2:#718878;--green:#42e28d;--green-2:#18b96b;--danger:#ff8c8c;--shadow:0 24px 80px #0005}
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0}
-    body{background:radial-gradient(ellipse at 68% -15%,#17452d55,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
-    button,input,textarea{font:inherit}
-    button{color:inherit}
-    .app{height:100%;min-height:560px;display:grid;grid-template-columns:292px minmax(0,1fr)}
-    .sidebar{position:relative;z-index:5;display:flex;flex-direction:column;gap:18px;padding:22px 17px;background:linear-gradient(180deg,#0b1811,#09140f);border-inline-end:1px solid var(--line);min-width:0}
-    .brand{display:flex;align-items:center;gap:12px;padding:2px 5px 11px}
-    .brand-mark,.hero-mark{display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#63f0a2,#12a95f);box-shadow:0 8px 28px #1bd47b26}
-    .brand-mark{width:43px;height:43px;border-radius:15px}
-    .brand-mark svg{width:27px;height:27px}
-    .brand-name{font-size:18px;font-weight:750;letter-spacing:-.5px}
-    .brand-sub{display:block;color:var(--muted-2);font-size:10px;letter-spacing:2px;font-weight:700}
-    .new-chat{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 14px;border:1px solid #2d6947;border-radius:13px;background:linear-gradient(120deg,#153e28,#10291c);font-weight:650;cursor:pointer;transition:.2s}
-    .new-chat:hover{border-color:var(--green);transform:translateY(-1px)}
-    .new-chat svg{width:17px;height:17px}
-    .search-box{position:relative}
-    .search-box svg{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);width:16px;color:var(--muted-2);pointer-events:none}
-    .search-box input{width:100%;padding:10px 37px 10px 12px;border:1px solid var(--line);border-radius:11px;background:#0a1710;color:var(--text);outline:0}
-    [dir=ltr] .search-box input{padding:10px 12px 10px 37px}
-    .search-box input:focus,.composer textarea:focus{border-color:#4ebd7e}
-    .side-heading{display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:var(--muted-2);font-size:11px;font-weight:750;letter-spacing:1.5px}
-    .history{display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:50px}
-    .history-empty{padding:15px 9px;color:var(--muted-2);font-size:13px;text-align:center}
-    .history-item{display:flex;align-items:center;gap:5px;min-width:0}
-    .history-open{flex:1;min-width:0;padding:10px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bdcbbf;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-    .history-open:hover,.history-open.active{background:var(--panel-2);border-color:var(--line);color:var(--text)}
-    .history-delete{width:31px;height:31px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--muted-2);cursor:pointer;opacity:.35}
-    .history-item:hover .history-delete,.history-delete:focus{opacity:1}
-    .history-delete:hover{background:#402020;color:var(--danger)}
-    .history-delete svg{width:15px;height:15px}
-    .side-footer{margin-top:auto;padding:14px 7px 2px;border-top:1px solid var(--line)}
-    .local-note{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:11px;line-height:1.55}
-    .local-note svg{width:16px;height:16px;flex:none;color:var(--green);margin-top:1px}
-    .version{padding-top:11px;color:#587060;font-size:10px;letter-spacing:1.2px;font-weight:700}
-    .main-area{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
-    .topbar{height:70px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,38px);border-bottom:1px solid #1c3024;background:#09150fbd;backdrop-filter:blur(16px)}
-    .top-left,.top-actions{display:flex;align-items:center;gap:12px;min-width:0}
-    .mobile-menu{display:none}
-    .page-title{font-weight:700;font-size:15px}
-    .model-pill{display:inline-flex;align-items:center;gap:7px;margin-inline-start:9px;padding:4px 9px;border:1px solid #245337;border-radius:20px;background:#10251a;color:#8cebb2;font-size:10px;font-weight:750;letter-spacing:.7px}
-    .online-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #42e28d}
-    .icon-button{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:#0e1d15;color:#bdcbbf;cursor:pointer;transition:.18s}
-    .icon-button:hover{border-color:#4a815d;color:var(--green);background:#14271b}
-    .icon-button svg{width:17px;height:17px}
-    .content{position:relative;flex:1;min-height:0;overflow:auto;scroll-behavior:smooth;padding:35px 22px 28px}
-    .welcome{width:min(830px,100%);min-height:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 0 25px}
-    .hero-mark{width:72px;height:72px;border-radius:24px;margin-bottom:23px}
-    .hero-mark svg{width:43px;height:43px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px;border:1px solid #244a33;border-radius:99px;background:#10251a;color:#a6e8bd;font-size:11px;font-weight:700}
-    .welcome h1{max-width:720px;margin:0;font-size:clamp(32px,5.5vw,54px);line-height:1.18;letter-spacing:-1.8px;font-weight:800}
-    .welcome h1 span{background:linear-gradient(95deg,#e9fff0 10%,#72eaa5 55%,#36c87d);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .welcome-copy{max-width:560px;margin:15px 0 30px;color:var(--muted);font-size:15px}
-    .suggestion-grid{width:min(690px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:start}
-    .suggestion{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#102018,#0c1912);text-align:start;cursor:pointer;transition:.2s}
-    .suggestion:hover{transform:translateY(-2px);border-color:#3b8155;background:#14271b}
-    .suggestion-icon{width:35px;height:35px;display:grid;place-items:center;flex:none;border-radius:11px;background:#1a3524;font-size:17px}
-    .suggestion strong{display:block;margin-bottom:3px;font-size:13px}
-    .suggestion small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
-    .messages{width:min(850px,100%);margin:0 auto;display:flex;flex-direction:column;gap:23px;padding:10px 0 25px}
-    .message{display:flex;align-items:flex-start;gap:12px;animation:appear .22s ease}
-    @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-    .avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:12px;background:#173322;color:#6ceaa1;font-weight:800;font-size:12px}
-    .message.user .avatar{background:#1d2c23;color:#e2f2e6}
-    .message-body{min-width:0;max-width:calc(100% - 46px);flex:1}
-    .message-meta{display:flex;align-items:center;gap:9px;margin:1px 0 6px;color:var(--muted-2);font-size:11px}
-    .message-meta strong{color:#d9e9dc;font-size:12px}
-    .bubble{color:#e4efe6;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
-    .message.user .bubble{display:inline-block;max-width:100%;padding:11px 15px;border:1px solid #263c2d;border-radius:15px;background:#122219}
-    .message-actions{display:flex;gap:6px;margin-top:8px}
-    .copy-button{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted-2);font-size:11px;cursor:pointer}
-    .copy-button:hover{border-color:var(--line);color:var(--green)}
-    .copy-button svg{width:13px;height:13px}
-    .message.error .bubble{color:#ffb0a8}
-    .typing-dots{display:inline-flex;gap:5px;align-items:center;padding:8px 0}
-    .typing-dots i{width:6px;height:6px;border-radius:50%;background:#79dca0;animation:pulse 1s infinite ease-in-out}
-    .typing-dots i:nth-child(2){animation-delay:.15s}.typing-dots i:nth-child(3){animation-delay:.3s}
-    @keyframes pulse{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
-    .composer-area{flex:none;padding:9px 20px 17px;background:linear-gradient(180deg,transparent,#08130f 20%)}
-    .composer-shell{width:min(850px,100%);margin:0 auto;border:1px solid #2a4934;border-radius:19px;background:linear-gradient(145deg,#102119,#0d1a13);box-shadow:var(--shadow);transition:border-color .2s}
-    .composer-shell:focus-within{border-color:#4a9d69}
-    .composer-form{display:flex;align-items:flex-end;gap:11px;padding:12px 13px 9px}
-    .composer textarea{display:block;flex:1;min-width:0;max-height:170px;min-height:46px;resize:none;padding:10px 8px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;line-height:1.65}
-    .composer textarea::placeholder{color:#748b79}
-    .send-button{width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:13px;background:linear-gradient(145deg,#68f0a4,#27c879);color:#072011;cursor:pointer;box-shadow:0 5px 15px #21c87630;transition:.2s}
-    .send-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
-    .send-button:disabled{opacity:.38;cursor:not-allowed;transform:none}
-    .send-button svg{width:19px;height:19px}
-    .composer-hint{display:flex;align-items:center;justify-content:space-between;padding:0 17px 11px;color:#718879;font-size:10px}
-    .composer-hint span:last-child{color:#8aa392}
-    .disclaimer{width:min(850px,100%);margin:9px auto 0;color:#728478;text-align:center;font-size:10px;line-height:1.6}
-    .disclaimer strong{color:#9db5a3;font-weight:600}
-    .backdrop{display:none}
-    .toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translate(-50%,15px);padding:10px 15px;border:1px solid #365a41;border-radius:12px;background:#13251a;color:#edfff1;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 30px);text-align:center}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    .hidden{display:none!important}
-    @media(max-width:820px){.app{grid-template-columns:255px minmax(0,1fr)}.content{padding:25px 16px 15px}}
-    @media(max-width:680px){
-      body{overflow:hidden}.app{display:block;min-height:0}
-      .sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(300px,86vw);transform:translateX(110%);transition:transform .25s ease;box-shadow:var(--shadow)}
-      [dir=ltr] .sidebar{transform:translateX(-110%)}
-      .sidebar.open{transform:translateX(0)}
-      .backdrop.show{display:block;position:fixed;inset:0;z-index:4;background:#0008;backdrop-filter:blur(2px)}
-      .topbar{height:60px;padding:0 13px}.mobile-menu{display:grid}
-      .top-left{gap:9px}.top-actions{gap:7px}.icon-button{width:36px;height:36px}
-      .content{height:calc(100dvh - 60px - 148px);padding:22px 15px 14px}
-      .welcome{justify-content:center;padding:8px 0}.hero-mark{width:61px;height:61px;border-radius:20px;margin-bottom:17px}.hero-mark svg{width:36px}
-      .welcome h1{font-size:clamp(30px,9vw,42px)}.welcome-copy{font-size:13px;margin:12px 0 22px}
-      .suggestion-grid{grid-template-columns:1fr;gap:9px}
-      .suggestion{padding:12px}.suggestion-icon{width:32px;height:32px}
-      .messages{gap:19px}.message{gap:9px}.avatar{width:30px;height:30px;border-radius:10px}
-      .composer-area{height:148px;padding:7px 10px 12px}.composer-shell{border-radius:16px}
-      .composer-form{padding:8px 9px 5px;gap:7px}.composer textarea{min-height:43px;padding:8px 5px;font-size:14px}.send-button{width:39px;height:39px}
-      .composer-hint{padding:0 11px 9px;font-size:9px}.disclaimer{font-size:9px;margin-top:7px}
-      .page-title{font-size:13px}.model-pill{font-size:9px;padding:3px 7px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>Speak English with AI — ABDULLAH TECHNOLOGIES</title>
+<style>
+:root{color-scheme:dark;--bg:#07140f;--panel:#0e2118;--line:#244633;--green:#45e69a;--muted:#a6b9ad;--white:#f3fff7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1a5939 0,transparent 55%),var(--bg);color:var(--white);font:16px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+main{width:min(920px,92vw);margin:auto;padding:32px 0 60px}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand strong{letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:52px 0 30px}.logo{width:66px;height:66px;margin:auto auto 18px;border-radius:22px;background:linear-gradient(145deg,#72ffc0,#13a965);display:grid;place-items:center;color:#052113;font-size:30px;font-weight:900;box-shadow:0 12px 44px #2be28a33}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.5px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:560px;margin:auto}
+.panel{max-width:700px;margin:0 auto;background:linear-gradient(180deg,#10251a,#0b1b13);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 28px 90px #0005}
+label{display:block;font-weight:650;margin:0 0 9px}.characters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:23px}.character{border:1px solid var(--line);border-radius:14px;background:#0a1911;color:var(--white);padding:13px 8px;cursor:pointer}.character small{display:block;color:var(--muted);font-size:11px}.character[aria-pressed=true]{border-color:var(--green);background:#143725;box-shadow:inset 0 0 0 1px #45e69a33}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;background:#07150e;color:var(--white);outline:none}input:focus{border-color:var(--green)}.hint{font-size:12px;color:var(--muted);margin:8px 0 20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:13px;padding:14px 20px;font-weight:750;cursor:pointer}.primary{background:var(--green);color:#052113;flex:1;min-width:170px}.primary:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#1a3325;color:var(--white);border:1px solid var(--line)}
+.status{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:#08170f;font-size:14px}.status[data-state=live]{color:#a9ffd0;border-color:#327d52}.status[data-state=error]{color:#ffb5b5;border-color:#854343}
+.callview{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.callview.show{display:block}.orb{width:74px;height:74px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#a5ffd1,#23b873 55%,#0d5b36);box-shadow:0 0 0 12px #45e69a12,0 0 48px #45e69a33}.callname{text-align:center;font-size:20px;font-weight:750}.transcript{margin-top:16px;max-height:190px;overflow:auto;display:grid;gap:8px}.line{padding:10px 12px;border-radius:12px;background:#0a1a11;color:#d9eee1;font-size:14px}.line b{color:var(--green);margin-right:6px}
+footer{text-align:center;color:#6e8979;font-size:12px;margin-top:24px}
+@media(max-width:560px){main{padding-top:20px}.hero{padding:38px 0 24px}.panel{padding:18px}.characters{gap:6px}.character{font-size:13px;padding:11px 4px}.brand{align-items:flex-start}}
+</style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#062b18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.8 31 11v13L20 30.2 9 24V11L20 4.8Z"/><path d="m9 11 11 6.3L31 11M20 17.3v12.9M4.8 17.5 9 15M31 15l4.2 2.5M9 29l11 6.2L31 29"/></svg></div>
-      <div><div class="brand-name">Abdullah AI</div><span class="brand-sub">ABDULLAH TECHNOLOGIES</span></div>
-    </div>
-
-    <button class="new-chat" id="newChat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-ar="محادثة جديدة" data-en="New conversation">محادثة جديدة</span></button>
-
-    <label class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      <input id="searchHistory" type="search" data-placeholder-ar="ابحث في محادثاتك" data-placeholder-en="Search conversations" placeholder="ابحث في محادثاتك" autocomplete="off">
-    </label>
-
-    <div class="side-heading"><span data-ar="محادثاتك" data-en="YOUR CHATS">محادثاتك</span><span id="chatCount">0</span></div>
-    <div class="history" id="history"><div class="history-empty" data-ar="محادثاتك المحفوظة ستظهر هنا" data-en="Your saved conversations will appear here">محادثاتك المحفوظة ستظهر هنا</div></div>
-
-    <div class="side-footer">
-      <div class="local-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
-        <span data-ar="تُحفظ المحادثات في هذا المتصفح فقط. تُرسل رسالتك إلى خدمة الذكاء الاصطناعي لمعالجتها." data-en="Chats are saved in this browser only. Your message is sent to the AI service to generate a reply.">تُحفظ المحادثات في هذا المتصفح فقط. تُرسل رسالتك إلى خدمة الذكاء الاصطناعي لمعالجتها.</span>
-      </div>
-      <div class="version">EARLY ACCESS · BUILD 1.0</div>
-    </div>
-  </aside>
-
-  <div class="backdrop" id="backdrop"></div>
-
-  <main class="main-area">
-    <header class="topbar">
-      <div class="top-left">
-        <button class="icon-button mobile-menu" id="menuButton" type="button" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <div class="page-title">Abdullah AI <span class="model-pill"><i class="online-dot"></i><span data-ar="نسخة تجريبية" data-en="PREVIEW">نسخة تجريبية</span></span></div>
-      </div>
-      <div class="top-actions">
-        <button class="icon-button" id="exportButton" type="button" title="تصدير المحادثة" aria-label="تصدير المحادثة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></svg></button>
-        <button class="icon-button" id="languageButton" type="button" title="Switch language" aria-label="Switch language"><span id="languageText" style="font-size:11px;font-weight:800">EN</span></button>
-      </div>
-    </header>
-
-    <section class="content" id="content" aria-live="polite">
-      <div class="welcome" id="welcome">
-        <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#062b18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4.8 31 11v13L20 30.2 9 24V11L20 4.8Z"/><path d="m9 11 11 6.3L31 11M20 17.3v12.9M4.8 17.5 9 15M31 15l4.2 2.5M9 29l11 6.2L31 29"/></svg></div>
-        <div class="eyebrow"><i class="online-dot"></i><span data-ar="مساحة ذكية لأفكارك" data-en="A smarter space for your ideas">مساحة ذكية لأفكارك</span></div>
-        <h1><span data-ar="مرحبًا بك في" data-en="Welcome to">مرحبًا بك في</span><br><span>Abdullah AI</span></h1>
-        <p class="welcome-copy" data-ar="اسأل، تعلّم، اكتب، واكتشف. مساعدك الذكي يساعدك على تحويل الأسئلة والأفكار إلى خطوات واضحة." data-en="Ask, learn, write, and explore. Your AI assistant helps turn questions and ideas into clear next steps.">اسأل، تعلّم، اكتب، واكتشف. مساعدك الذكي يساعدك على تحويل الأسئلة والأفكار إلى خطوات واضحة.</p>
-        <div class="suggestion-grid">
-          <button class="suggestion" type="button" data-prompt-ar="اشرح لي موضوعًا دراسيًا خطوة بخطوة وبأمثلة سهلة." data-prompt-en="Explain a school topic step by step with simple examples."><span class="suggestion-icon">📚</span><span><strong data-ar="تعلّم شيئًا جديدًا" data-en="Learn something new">تعلّم شيئًا جديدًا</strong><small data-ar="شروحات واضحة وأمثلة بسيطة" data-en="Clear explanations and simple examples">شروحات واضحة وأمثلة بسيطة</small></span></button>
-          <button class="suggestion" type="button" data-prompt-ar="ساعدني في ابتكار فكرة إبداعية وتحويلها إلى خطة." data-prompt-en="Help me brainstorm a creative idea and turn it into a plan."><span class="suggestion-icon">💡</span><span><strong data-ar="ابتكر فكرة" data-en="Brainstorm an idea">ابتكر فكرة</strong><small data-ar="ابدأ من الفكرة حتى الخطة" data-en="Go from first thought to a plan">ابدأ من الفكرة حتى الخطة</small></span></button>
-          <button class="suggestion" type="button" data-prompt-ar="ساعدني في كتابة نص مرتب وواضح." data-prompt-en="Help me write something clear and well organized."><span class="suggestion-icon">✍️</span><span><strong data-ar="اكتب بوضوح" data-en="Write with clarity">اكتب بوضوح</strong><small data-ar="رتّب أفكارك وحسّن كتابتك" data-en="Organize ideas and improve your writing">رتّب أفكارك وحسّن كتابتك</small></span></button>
-          <button class="suggestion" type="button" data-prompt-ar="اشرح لي كيف تعمل محركات البحث بطريقة سهلة." data-prompt-en="Explain how search engines work in a simple way."><span class="suggestion-icon">🔎</span><span><strong data-ar="استكشف سؤالًا" data-en="Explore a question">استكشف سؤالًا</strong><small data-ar="افهم الأشياء من أساسها" data-en="Understand how things work">افهم الأشياء من أساسها</small></span></button>
-        </div>
-      </div>
-      <div class="messages hidden" id="messages"></div>
-    </section>
-
-    <section class="composer-area" aria-label="مربع كتابة الرسائل">
-      <div class="composer-shell">
-        <form class="composer-form" id="chatForm">
-          <textarea id="prompt" rows="1" maxlength="3500" data-placeholder-ar="اكتب رسالتك إلى عبدالله AI..." data-placeholder-en="Message Abdullah AI..." placeholder="اكتب رسالتك إلى عبدالله AI..." aria-label="رسالتك"></textarea>
-          <button class="send-button" id="sendButton" type="submit" disabled aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-        </form>
-        <div class="composer-hint"><span data-ar="Enter للإرسال · Shift + Enter لسطر جديد" data-en="Enter to send · Shift + Enter for a new line">Enter للإرسال · Shift + Enter لسطر جديد</span><span data-ar="حتى 3,500 حرف لكل رسالة" data-en="Up to 3,500 characters per message">حتى 3,500 حرف لكل رسالة</span></div>
-      </div>
-      <p class="disclaimer" id="disclaimer" data-ar="قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة. لا تشارك كلمات المرور أو البيانات الحساسة." data-en="AI can make mistakes; verify important information. Never share passwords or sensitive information.">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة. <strong>لا تشارك كلمات المرور أو البيانات الحساسة.</strong></p>
-    </section>
-  </main>
+<main>
+<header class="brand"><div><strong>Speak English with AI</strong><small>ABDULLAH TECHNOLOGIES</small></div><span class="pill">VOICE PRACTICE</span></header>
+<section class="hero"><div class="logo">A</div><h1>Speak English <span>with AI</span></h1><p>Choose your conversation partner, start a voice call, and practise English naturally. Speak freely — the AI listens and replies.</p></section>
+<section class="panel" aria-label="Voice call setup">
+<label>1. Choose your AI partner</label>
+<div class="characters">
+<button class="character" data-character="Maya" aria-pressed="true">Maya<small>Friendly & calm</small></button>
+<button class="character" data-character="Lina" aria-pressed="false">Lina<small>Cheerful & helpful</small></button>
+<button class="character" data-character="Abdullah" aria-pressed="false">Abdullah<small>Patient tutor</small></button>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<label for="apiKey">2. API key</label>
+<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your API key when ready">
+<p class="hint">Your key is sent only to this app's secure server to request a short-lived voice token. It is not saved in this page. Ask a parent or guardian to manage the API account and billing.</p>
+<div class="actions"><button class="primary" id="startCall">☎ Start call</button><button class="secondary" id="mute" disabled>Mute mic</button><button class="secondary" id="endCall" disabled>End call</button></div>
+<div class="status" id="status" role="status" aria-live="polite">Ready. Choose a character to begin.</div>
+<div class="callview" id="callview"><div class="orb"></div><div class="callname" id="callname">Maya</div><div class="transcript" id="transcript" aria-live="polite"></div></div>
+</section>
+<footer>Built with care by ABDULLAH TECHNOLOGIES · Keep your API key private.</footer>
+</main>
 <script>
 (() => {
-  "use strict";
-  const STORAGE_KEY = "abdullah-ai-conversations-v1";
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const content = $("#content");
-  const welcome = $("#welcome");
-  const messagesView = $("#messages");
-  const promptInput = $("#prompt");
-  const sendButton = $("#sendButton");
-  const sidebar = $("#sidebar");
-  let language = "ar";
-  let conversations = loadConversations();
-  let activeId = null;
-  let isSending = false;
-  let toastTimer = null;
-
-  function loadConversations() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter(item => item && typeof item.id === "string" && Array.isArray(item.messages));
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function persist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
-      renderHistory();
-      return true;
-    } catch (_) {
-      showToast(language === "ar" ? "تعذّر حفظ المحادثات في هذا المتصفح." : "Could not save conversations in this browser.");
-      return false;
-    }
-  }
-
-  function showToast(message) {
-    const toast = $("#toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-  }
-
-  function setLanguage(next) {
-    language = next;
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-ar][data-en]").forEach(node => {
-      const value = node.dataset[next];
-      if (value !== undefined) node.textContent = value;
-    });
-    document.querySelectorAll("[data-placeholder-ar][data-placeholder-en]").forEach(node => {
-      node.placeholder = node.dataset["placeholder" + (next === "ar" ? "Ar" : "En")];
-    });
-    $("#languageText").textContent = next === "ar" ? "EN" : "ع";
-    $("#languageButton").title = next === "ar" ? "Switch to English" : "التبديل إلى العربية";
-    promptInput.setAttribute("aria-label", next === "ar" ? "رسالتك" : "Your message");
-    renderHistory();
-  }
-
-  function currentConversation() {
-    return conversations.find(item => item.id === activeId) || null;
-  }
-
-  function createConversation() {
-    const item = { id: makeId(), title: language === "ar" ? "محادثة جديدة" : "New conversation", updatedAt: Date.now(), messages: [] };
-    conversations.unshift(item);
-    activeId = item.id;
-    return item;
-  }
-
-  function makeId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-  }
-
-  function showWelcome() {
-    welcome.classList.remove("hidden");
-    messagesView.classList.add("hidden");
-    messagesView.innerHTML = "";
-  }
-
-  function showMessages() {
-    welcome.classList.add("hidden");
-    messagesView.classList.remove("hidden");
-  }
-
-  function renderMessage(message) {
-    const row = document.createElement("article");
-    row.className = "message " + (message.role === "user" ? "user" : "assistant");
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = message.role === "user" ? (language === "ar" ? "أنت" : "YOU") : "A";
-    const body = document.createElement("div");
-    body.className = "message-body";
-    const meta = document.createElement("div");
-    meta.className = "message-meta";
-    const who = document.createElement("strong");
-    who.textContent = message.role === "user" ? (language === "ar" ? "أنت" : "You") : "Abdullah AI";
-    const time = document.createElement("span");
-    time.textContent = formatTime(message.time);
-    meta.append(who, time);
-    const bubble = document.createElement("div");
-    bubble.className = "bubble";
-    bubble.textContent = message.content;
-    body.append(meta, bubble);
-
-    if (message.role === "assistant") {
-      const actions = document.createElement("div");
-      actions.className = "message-actions";
-      const copy = document.createElement("button");
-      copy.className = "copy-button";
-      copy.type = "button";
-      copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>' + (language === "ar" ? "نسخ الرد" : "Copy reply") + '</span>';
-      copy.addEventListener("click", () => copyText(message.content));
-      actions.append(copy);
-      body.append(actions);
-    }
-
-    row.append(avatar, body);
-    messagesView.append(row);
-  }
-
-  function formatTime(value) {
-    try {
-      return new Intl.DateTimeFormat(language === "ar" ? "ar" : "en", { hour: "2-digit", minute: "2-digit" }).format(new Date(value || Date.now()));
-    } catch (_) {
-      return "";
-    }
-  }
-
-  function renderConversation() {
-    const conversation = currentConversation();
-    if (!conversation || !conversation.messages.length) {
-      showWelcome();
-      return;
-    }
-    showMessages();
-    messagesView.innerHTML = "";
-    conversation.messages.forEach(renderMessage);
-    scrollToBottom();
-  }
-
-  function scrollToBottom() {
-    requestAnimationFrame(() => { content.scrollTop = content.scrollHeight; });
-  }
-
-  function renderHistory() {
-    const history = $("#history");
-    const query = $("#searchHistory").value.trim().toLocaleLowerCase();
-    history.innerHTML = "";
-    $("#chatCount").textContent = String(conversations.length);
-    const filtered = conversations.filter(item => (item.title || "").toLocaleLowerCase().includes(query));
-    if (!filtered.length) {
-      const empty = document.createElement("div");
-      empty.className = "history-empty";
-      empty.textContent = query ? (language === "ar" ? "لا توجد نتائج" : "No matching conversations") : (language === "ar" ? "محادثاتك المحفوظة ستظهر هنا" : "Your saved conversations will appear here");
-      history.append(empty);
-      return;
-    }
-    filtered.forEach(item => {
-      const line = document.createElement("div");
-      line.className = "history-item";
-      const open = document.createElement("button");
-      open.className = "history-open" + (item.id === activeId ? " active" : "");
-      open.type = "button";
-      open.textContent = item.title || (language === "ar" ? "محادثة" : "Conversation");
-      open.title = open.textContent;
-      open.addEventListener("click", () => {
-        activeId = item.id;
-        renderConversation();
-        renderHistory();
-        closeSidebar();
-      });
-      const remove = document.createElement("button");
-      remove.className = "history-delete";
-      remove.type = "button";
-      remove.title = language === "ar" ? "حذف المحادثة" : "Delete conversation";
-      remove.setAttribute("aria-label", remove.title);
-      remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>';
-      remove.addEventListener("click", () => deleteConversation(item.id));
-      line.append(open, remove);
-      history.append(line);
-    });
-  }
-
-  function saveMessage(role, text) {
-    let conversation = currentConversation();
-    if (!conversation) conversation = createConversation();
-    const item = { role, content: text, time: Date.now() };
-    conversation.messages.push(item);
-    conversation.updatedAt = Date.now();
-    if (role === "user" && conversation.messages.filter(m => m.role === "user").length === 1) {
-      conversation.title = text.length > 36 ? text.slice(0, 36) + "…" : text;
-    }
-    persist();
-    renderMessage(item);
-    scrollToBottom();
-  }
-
-  function addTyping() {
-    const row = document.createElement("article");
-    row.className = "message assistant";
-    row.id = "typingMessage";
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = "A";
-    const body = document.createElement("div");
-    body.className = "message-body";
-    const meta = document.createElement("div");
-    meta.className = "message-meta";
-    const who = document.createElement("strong");
-    who.textContent = "Abdullah AI";
-    const status = document.createElement("span");
-    status.textContent = language === "ar" ? "يكتب الآن" : "Thinking";
-    meta.append(who, status);
-    const dots = document.createElement("div");
-    dots.className = "typing-dots";
-    dots.innerHTML = "<i></i><i></i><i></i>";
-    body.append(meta, dots);
-    row.append(avatar, body);
-    messagesView.append(row);
-    scrollToBottom();
-  }
-
-  function removeTyping() {
-    const node = $("#typingMessage");
-    if (node) node.remove();
-  }
-
-  async function sendMessage(text) {
-    if (location.hostname.endsWith("github.io")) {
-      showToast(language === "ar"
-        ? "هذه نسخة واجهة على GitHub Pages فقط. نحتاج نشر خادم الذكاء الاصطناعي على استضافة تدعم API قبل تفعيل المحادثة."
-        : "This is the GitHub Pages interface only. Deploy the AI API to a serverless host before enabling live chat.");
-      return;
-    }
-    if (isSending) return;
-    const message = text.trim();
-    if (!message) return;
-    if (message.length > 3500) {
-      showToast(language === "ar" ? "الحد الأقصى 3,500 حرف للرسالة." : "Messages are limited to 3,500 characters.");
-      return;
-    }
-
-    isSending = true;
-    sendButton.disabled = true;
-    saveMessage("user", message);
-    promptInput.value = "";
-    promptInput.style.height = "auto";
-    addTyping();
-
-    try {
-      const conversation = currentConversation();
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: conversation.messages.slice(-12).map(m => ({ role: m.role, content: m.content })) })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || (language === "ar" ? "تعذّر إكمال الطلب. حاول مرة أخرى." : "The request could not be completed. Please try again."));
-      if (typeof data.reply !== "string" || !data.reply.trim()) throw new Error(language === "ar" ? "وصل رد فارغ. حاول مرة أخرى." : "The AI returned an empty reply. Please try again.");
-      removeTyping();
-      saveMessage("assistant", data.reply.trim());
-    } catch (error) {
-      removeTyping();
-      const row = document.createElement("article");
-      row.className = "message assistant error";
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.textContent = "!";
-      const body = document.createElement("div");
-      body.className = "message-body";
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-      bubble.textContent = "⚠ " + (error && error.message ? error.message : (language === "ar" ? "حدث خطأ غير متوقع." : "An unexpected error occurred."));
-      body.append(bubble);
-      row.append(avatar, body);
-      messagesView.append(row);
-      scrollToBottom();
-    } finally {
-      isSending = false;
-      sendButton.disabled = !promptInput.value.trim();
-      promptInput.focus();
-    }
-  }
-
-  function startNewChat() {
-    activeId = null;
-    renderConversation();
-    renderHistory();
-    promptInput.value = "";
-    closeSidebar();
-    promptInput.focus();
-  }
-
-  function deleteConversation(id) {
-    const confirmed = window.confirm(language === "ar" ? "هل تريد حذف هذه المحادثة نهائيًا من هذا المتصفح؟" : "Delete this conversation from this browser?");
-    if (!confirmed) return;
-    conversations = conversations.filter(item => item.id !== id);
-    if (activeId === id) activeId = null;
-    persist();
-    renderConversation();
-  }
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(language === "ar" ? "تم نسخ الرد." : "Reply copied.");
-    } catch (_) {
-      showToast(language === "ar" ? "تعذّر النسخ من هذا المتصفح." : "Copy is not available in this browser.");
-    }
-  }
-
-  function exportConversation() {
-    const conversation = currentConversation();
-    if (!conversation || !conversation.messages.length) {
-      showToast(language === "ar" ? "لا توجد محادثة لتصديرها بعد." : "There is no conversation to export yet.");
-      return;
-    }
-    const lines = conversation.messages.map(item => (item.role === "user" ? (language === "ar" ? "أنت" : "You") : "Abdullah AI") + ":\n" + item.content);
-    const file = new Blob([lines.join("\n\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "abdullah-ai-chat.txt";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast(language === "ar" ? "تم تجهيز ملف المحادثة." : "Conversation exported.");
-  }
-
-  function openSidebar() {
-    sidebar.classList.add("open");
-    $("#backdrop").classList.add("show");
-  }
-  function closeSidebar() {
-    sidebar.classList.remove("open");
-    $("#backdrop").classList.remove("show");
-  }
-
-  $("#chatForm").addEventListener("submit", event => {
-    event.preventDefault();
-    sendMessage(promptInput.value);
-  });
-  promptInput.addEventListener("input", () => {
-    promptInput.style.height = "auto";
-    promptInput.style.height = Math.min(promptInput.scrollHeight, 170) + "px";
-    sendButton.disabled = isSending || !promptInput.value.trim();
-  });
-  promptInput.addEventListener("keydown", event => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      $("#chatForm").requestSubmit();
-    }
-  });
-  $("#newChat").addEventListener("click", startNewChat);
-  $("#languageButton").addEventListener("click", () => setLanguage(language === "ar" ? "en" : "ar"));
-  $("#exportButton").addEventListener("click", exportConversation);
-  $("#searchHistory").addEventListener("input", renderHistory);
-  $("#menuButton").addEventListener("click", openSidebar);
-  $("#backdrop").addEventListener("click", closeSidebar);
-  document.querySelectorAll(".suggestion").forEach(button => {
-    button.addEventListener("click", () => {
-      const text = button.dataset["prompt" + (language === "ar" ? "Ar" : "En")];
-      sendMessage(text || "");
-    });
-  });
-
-  setLanguage("ar");
-  if (location.hostname.endsWith("github.io")) {
-    $("#disclaimer").textContent = language === "ar"
-      ? "نسخة عرض على GitHub Pages: واجهة التطبيق تعمل، لكن خادم الذكاء الاصطناعي غير منشور هنا بعد."
-      : "GitHub Pages preview: the interface is live, but the AI server is not deployed here yet.";
-  }
-  renderHistory();
-  renderConversation();
+ const keyInput=document.getElementById('apiKey'), start=document.getElementById('startCall'), mute=document.getElementById('mute'), end=document.getElementById('endCall'), status=document.getElementById('status'), callview=document.getElementById('callview'), transcript=document.getElementById('transcript'), callname=document.getElementById('callname');
+ let character='Maya', pc=null, stream=null, channel=null, muted=false;
+ const setStatus=(message,state='')=>{status.textContent=message;status.dataset.state=state};
+ const addLine=(who,text)=>{if(!text)return;const p=document.createElement('div');p.className='line';const b=document.createElement('b');b.textContent=who+':';p.append(b,document.createTextNode(' '+text));transcript.append(p);transcript.scrollTop=transcript.scrollHeight};
+ document.querySelectorAll('[data-character]').forEach(btn=>btn.addEventListener('click',()=>{if(pc)return;character=btn.dataset.character;document.querySelectorAll('[data-character]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));}));
+ function cleanup(){if(channel){channel.close();channel=null}if(pc){pc.close();pc=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const audio=document.getElementById('remoteAudio');if(audio){audio.pause();audio.srcObject=null;audio.remove()}mute.disabled=true;end.disabled=true;start.disabled=false;keyInput.disabled=false;muted=false;mute.textContent='Mute mic';callview.classList.remove('show')}
+ async function startCall(){
+   const apiKey=keyInput.value.trim();if(!apiKey){setStatus('Ask your parent or guardian to enter the API key before starting.','error');keyInput.focus();return}
+   start.disabled=true;keyInput.disabled=true;setStatus('Requesting a secure voice session…');callname.textContent=character;transcript.replaceChildren();callview.classList.add('show');
+   try{
+     const tokenResponse=await fetch('/api/realtime-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apiKey,character})});
+     keyInput.value='';
+     const tokenData=await tokenResponse.json().catch(()=>({}));
+     if(!tokenResponse.ok||!tokenData.value)throw new Error(tokenData.error||'Could not create a voice session.');
+     setStatus('Allow microphone access to continue…');
+     stream=await navigator.mediaDevices.getUserMedia({audio:true});
+     pc=new RTCPeerConnection();
+     const audio=document.createElement('audio');audio.id='remoteAudio';audio.autoplay=true;document.body.append(audio);
+     pc.ontrack=e=>{audio.srcObject=e.streams[0];audio.play().catch(()=>{})};
+     stream.getTracks().forEach(track=>pc.addTrack(track,stream));
+     channel=pc.createDataChannel('oai-events');
+     channel.onopen=()=>{setStatus('Connected. Start speaking in English!','live');mute.disabled=false;end.disabled=false;channel.send(JSON.stringify({type:'response.create',response:{instructions:'Greet the learner briefly and ask one simple English question to begin.'}}))};
+     channel.onmessage=e=>{let event;try{event=JSON.parse(e.data)}catch{return}
+       if(event.type==='response.output_audio_transcript.done')addLine(character,event.transcript);
+       if(event.type==='conversation.item.input_audio_transcription.completed')addLine('You',event.transcript);
+       if(event.type==='error')setStatus(event.error?.message||'Voice session error.','error');
+     };
+     const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+     const answer=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',headers:{'Authorization':'Bearer '+tokenData.value,'Content-Type':'application/sdp'},body:offer.sdp});
+     if(!answer.ok)throw new Error('The voice connection was rejected. Check API access and try again.');
+     await pc.setRemoteDescription({type:'answer',sdp:await answer.text()});
+     mute.disabled=false;end.disabled=false;setStatus('Connecting to your AI partner…');
+     pc.onconnectionstatechange=()=>{if(!pc)return;if(pc.connectionState==='connected')setStatus('Connected. Start speaking in English!','live');if(['failed','disconnected'].includes(pc.connectionState))setStatus('Connection interrupted. You can end the call and try again.','error')};
+   }catch(err){cleanup();setStatus(err.message||'Could not start the call.','error')}
+ }
+ start.addEventListener('click',startCall);
+ mute.addEventListener('click',()=>{if(!stream)return;muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);mute.textContent=muted?'Unmute mic':'Mute mic'});
+ end.addEventListener('click',()=>{cleanup();setStatus('Call ended. You can start another call.')});
+ window.addEventListener('beforeunload',cleanup);
 })();
 </script>
 </body>
