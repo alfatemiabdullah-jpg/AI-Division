@@ -40,22 +40,28 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
+        expires_after: { anchor: "created_at", seconds: 600 },
         session: {
           type: "realtime",
-          model: "gpt-realtime",
+          model: "gpt-realtime-2.1",
           instructions,
-          audio: { output: { voice: "marin" } }
+          audio: {
+            input: {
+              transcription: { model: "gpt-4o-mini-transcribe" },
+              turn_detection: { type: "server_vad" }
+            },
+            output: { voice: "marin" }
+          }
         }
       })
     });
 
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      // Do not expose provider details or the supplied key in the response.
       return res.status(upstream.status === 401 ? 401 : 502).json({
         error: upstream.status === 401
           ? "The API key was not accepted. Check it and try again."
-          : "Could not start the voice service. Please try again later."
+          : "Could not start the voice service. Please check API access and try again."
       });
     }
 
