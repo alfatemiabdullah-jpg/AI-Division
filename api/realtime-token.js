@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         session: {
           type: "realtime",
-          model: "gpt-realtime-2.1",
+          model: "gpt-realtime",
           instructions,
           audio: { output: { voice: "marin" } }
         }
