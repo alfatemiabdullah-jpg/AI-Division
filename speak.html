@@ -1,65 +1,92 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07130f">
-<title>Speak English with AI | Abdullah Technologies</title>
+<title>Speak English with AI | ABDULLAH TECHNOLOGIES</title>
 <style>
 :root{color-scheme:dark;--bg:#07130f;--panel:#10251a;--line:#294b35;--green:#65efa1;--muted:#a4b9a8}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#1d5738,transparent 52%),var(--bg);color:#f0fff3;font:16px/1.6 system-ui,Segoe UI,sans-serif}
-main{width:min(760px,calc(100% - 28px));margin:auto;padding:25px 0 45px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 18px}.brand{font-weight:800}.brand small{display:block;color:#83a18c;font-size:10px;letter-spacing:2px}.lang{background:#10251a;color:white;border:1px solid var(--line);padding:9px;border-radius:10px}
+main{width:min(760px,calc(100% - 28px));margin:auto;padding:25px 0 45px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 18px}.brand{font-weight:800}.brand small{display:block;color:#83a18c;font-size:10px;letter-spacing:2px}.tag{font-size:11px;color:#b9d9c2}
 h1{text-align:center;font-size:clamp(30px,6vw,48px);line-height:1.1;margin:32px 0 8px}h1 span{color:var(--green)}.sub{text-align:center;color:var(--muted);margin:0 0 25px}
 .card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#10251a,#0b1a12);padding:24px;box-shadow:0 24px 80px #0005}
 .people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.person{border:1px solid var(--line);border-radius:15px;background:#0b1b12;padding:13px 8px;color:#effff2;cursor:pointer}.person.active{border-color:var(--green);background:#173b27;box-shadow:0 0 0 1px #65efa155}.face{display:grid;place-items:center;margin:0 auto 7px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#73efaa,#168b50);color:#052313;font-size:22px;font-weight:800}.person strong{display:block}.person small{color:#a7c4ad}
-.stage{text-align:center;padding:27px 0 18px}.orb{width:130px;height:130px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#a4ffd0,#24bb70 55%,#12653a);box-shadow:0 0 0 12px #48d98b12,0 0 65px #42db8a33;color:#062414;font-size:45px}.orb.talking{animation:pulse 1.4s infinite}.name{font-size:22px;font-weight:800}.state{color:var(--muted);font-size:13px}
+.field{margin-top:20px}.field label{display:block;font-weight:700;margin-bottom:7px}.field input{width:100%;border:1px solid var(--line);border-radius:12px;background:#08170f;color:white;padding:13px;font:inherit}.field input:focus{outline:2px solid #65efa1}.privacy{font-size:12px;color:#a4b9a8;margin-top:6px}
+.stage{text-align:center;padding:25px 0 15px}.orb{width:124px;height:124px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#a4ffd0,#24bb70 55%,#12653a);box-shadow:0 0 0 12px #48d98b12,0 0 65px #42db8a33;color:#062414;font-size:45px}.orb.talking{animation:pulse 1.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 22px #48d98b09,0 0 80px #42db8a66;transform:scale(1.025)}}
-.transcript{height:170px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 3px;margin:8px 0 18px;color:#e5f5e9;font-size:14px}.line{margin:8px 0}.line b{color:var(--green);font-size:11px;display:block}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:15px;padding:13px 18px;background:#173321;color:white;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(130deg,#78f3ad,#25bd72);border:0;color:#052313}.btn.end{background:#54252b;border-color:#7a3c44}.btn:disabled{opacity:.45;cursor:not-allowed}
-.textbox{display:flex;gap:8px;margin-top:16px}.textbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:#08170f;color:white;padding:12px}.hint{text-align:center;color:#91aa98;font-size:11px;margin-top:17px}.notice{color:#b8d8c0;text-align:center;font-size:12px;min-height:20px;margin-top:12px}
-@media(max-width:500px){.card{padding:16px}.people{gap:6px}.person{padding:10px 3px}.face{width:45px;height:45px}.controls{gap:7px}.btn{padding:12px 13px;font-size:13px}}
+.name{font-size:22px;font-weight:800}.state{color:var(--muted);font-size:13px}
+.transcript{height:180px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 3px;margin:8px 0 18px;color:#e5f5e9;font-size:14px}.line{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.line b{color:var(--green);font-size:11px;display:block}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:15px;padding:13px 18px;background:#173321;color:white;font-weight:750;cursor:pointer}.btn.primary{background:linear-gradient(130deg,#78f3ad,#25bd72);border:0;color:#052313}.btn.end{background:#54252b;border-color:#7a3c44}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{color:#b8d8c0;text-align:center;font-size:12px;min-height:22px;margin-top:12px}.hint{text-align:center;color:#91aa98;font-size:11px;margin-top:15px}
+@media(max-width:500px){.card{padding:16px}.people{gap:6px}.person{padding:10px 3px}.face{width:45px;height:45px}.btn{padding:12px 13px;font-size:13px}}
 </style>
 </head>
 <body><main>
-<header><div class="brand">Speak English with AI<small>ABDULLAH TECHNOLOGIES</small></div><span class="lang">LIVE VOICE PRACTICE</span></header>
-<h1>Talk naturally.<br><span>Learn by speaking.</span></h1><p class="sub">Choose who you want to talk with, then start your voice call.</p>
+<header><div class="brand">Speak English with AI<small>ABDULLAH TECHNOLOGIES</small></div><span class="tag">REALTIME VOICE</span></header>
+<h1>Talk naturally.<br><span>Learn by speaking.</span></h1>
+<p class="sub">Choose your AI partner, enter your own API key, and start a live voice conversation.</p>
 <section class="card">
 <div class="people" role="group" aria-label="Choose your AI partner">
-<button class="person active" data-person="Maya" data-style="friendly female voice"><span class="face">M</span><strong>Maya</strong><small>Friendly & calm</small></button>
-<button class="person" data-person="Lina" data-style="cheerful female voice"><span class="face">L</span><strong>Lina</strong><small>Bright & cheerful</small></button>
-<button class="person" data-person="Abdullah" data-style="friendly male voice"><span class="face">A</span><strong>Abdullah</strong><small>Patient & helpful</small></button>
+<button class="person active" data-person="Maya"><span class="face">M</span><strong>Maya</strong><small>Friendly & calm</small></button>
+<button class="person" data-person="Lina"><span class="face">L</span><strong>Lina</strong><small>Bright & cheerful</small></button>
+<button class="person" data-person="Abdullah"><span class="face">A</span><strong>Abdullah</strong><small>Patient & helpful</small></button>
 </div>
-<div class="stage"><div class="orb" id="orb">✦</div><div class="name" id="personName">Maya</div><div class="state" id="state">Ready when you are</div></div>
-<div class="transcript" id="transcript" aria-live="polite"><div class="line">Choose a partner and press <b>START CALL</b>. Speak in English and your AI partner will answer aloud.</div></div>
-<div class="controls"><button class="btn primary" id="start">☎ Start call</button><button class="btn" id="mic" disabled>🎙 Speak</button><button class="btn" id="mute" disabled>🔇 Mute voice</button><button class="btn end" id="end" disabled>End call</button></div>
-<div class="textbox"><input id="typed" maxlength="1200" placeholder="Or type a message in English…"><button class="btn" id="send" disabled>Send</button></div>
+<div class="field"><label for="apiKey">Your OpenAI API key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key here"><div class="privacy">Your key is sent only to this site's token endpoint to create a short-lived session token. It is not saved in this page or GitHub. Never share it with anyone.</div></div>
+<div class="stage"><div class="orb" id="orb">✦</div><div class="name" id="personName">Maya</div><div class="state" id="state">Ready to connect</div></div>
+<div class="transcript" id="transcript" aria-live="polite"><div class="line">Select a character, enter your API key, then press <b>START CALL</b>. Allow microphone access when your browser asks.</div></div>
+<div class="controls"><button class="btn primary" id="start">☎ Start call</button><button class="btn" id="mute" disabled>🎙 Mute microphone</button><button class="btn end" id="end" disabled>End call</button></div>
 <div class="notice" id="notice" role="status"></div>
 </section>
-<p class="hint">Microphone permission is requested only after you start a call. Use headphones if possible. You can also type instead.</p>
-<p class="hint">AI voice and microphone features depend on browser support. Never share passwords or private information.</p>
+<p class="hint">Requires HTTPS (your deployed site), a supported browser, microphone permission, and API access. Realtime API usage may cost money.</p>
+<p class="hint">If you are under 18, ask a parent or guardian to manage the API account, key, and billing. Do not paste your key into this chat or a public repository.</p>
 </main>
+<audio id="remoteAudio" autoplay playsinline></audio>
 <script>
 (()=>{'use strict';
-const $=s=>document.querySelector(s);let person='Maya',style='friendly female voice',active=false,muted=false,listening=false,recognition=null,voices=[],busy=false;
-const transcript=$('#transcript'),orb=$('#orb');
-function state(s){$('#state').textContent=s}
-function note(s){$('#notice').textContent=s}
-function line(who,msg){const d=document.createElement('div');d.className='line';const b=document.createElement('b');b.textContent=who;const t=document.createElement('span');t.textContent=msg;d.append(b,t);transcript.append(d);transcript.scrollTop=transcript.scrollHeight}
-function loadVoices(){voices=speechSynthesis.getVoices()}
-if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function chooseVoice(){const english=voices.filter(v=>/^en[-_]/i.test(v.lang));const female=english.find(v=>/female|zira|samantha|aria|jenny|susan|karen|victoria/i.test(v.name));const male=english.find(v=>/male|david|guy|mark|daniel|james/i.test(v.name));if(person==='Abdullah')return male||english[0]||null;return female||english[0]||null}
-function speak(text){if(muted||!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.94;const v=chooseVoice();if(v)u.voice=v;u.onstart=()=>{orb.classList.add('talking');state(person+' is speaking…')};u.onend=()=>{orb.classList.remove('talking');if(active&&!listening)state('Your turn — speak when ready')};speechSynthesis.speak(u)}
-async function answer(message){if(!active||busy)return;busy=true;line('YOU',message);state(person+' is thinking…');$('#send').disabled=true;$('#mic').disabled=true;
-try{const instruction='You are '+person+', an English conversation partner with a '+style+'. You are helping a school-age English learner practise speaking. Reply warmly in simple natural English at an appropriate level. Keep each reply short (1–3 sentences), ask only one easy follow-up question, and gently correct one important mistake when useful. Do not claim to be a real human. The user said: '+message;
-const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:instruction}]})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'AI service is not connected yet.');if(!data.reply)throw new Error('No reply received.');line(person,data.reply);speak(data.reply);
-}catch(e){line('SYSTEM',e.message+' Check that the AI API is deployed on this website.');state('Connection problem');}
-finally{busy=false;$('#send').disabled=!active;$('#mic').disabled=!active||!recognition;}}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){recognition=new SR();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;orb.classList.add('talking');state('Listening… speak now');$('#mic').textContent='Listening…';};recognition.onresult=e=>{const words=e.results[0][0].transcript;note('I heard: '+words);answer(words)};recognition.onerror=e=>{note(e.error==='not-allowed'?'Microphone permission was denied. You can type instead.':'Could not hear you. Please try again.');state('Ready to listen');};recognition.onend=()=>{listening=false;orb.classList.remove('talking');$('#mic').textContent='🎙 Speak';if(active&&!busy)state('Your turn — speak when ready')};}
-document.querySelectorAll('.person').forEach(btn=>btn.addEventListener('click',()=>{if(active)return;document.querySelectorAll('.person').forEach(x=>x.classList.remove('active'));btn.classList.add('active');person=btn.dataset.person;style=btn.dataset.style;$('#personName').textContent=person;transcript.innerHTML='';line('SYSTEM','You selected '+person+'. Press Start call when you are ready.');}));
-$('#start').addEventListener('click',()=>{active=true;$('#start').disabled=true;$('#end').disabled=false;$('#mic').disabled=!recognition;$('#send').disabled=false;$('#mute').disabled=false;state('Connected — say hello!');note(recognition?'Tap Speak and allow microphone access.':'Speech recognition is not available in this browser. Type your messages below.');line(person,'Hi! I’m '+person+'. It’s nice to meet you. How are you today?');speak('Hi! I’m '+person+'. It’s nice to meet you. How are you today?');});
-$('#mic').addEventListener('click',()=>{if(!active||!recognition||busy)return;try{recognition.start()}catch(e){note('Microphone is already active.')}});
-$('#send').addEventListener('click',()=>{const v=$('#typed').value.trim();if(v){$('#typed').value='';answer(v)}});
-$('#typed').addEventListener('keydown',e=>{if(e.key==='Enter')$('#send').click()});
-$('#mute').addEventListener('click',()=>{muted=!muted;$('#mute').textContent=muted?'🔊 Unmute voice':'🔇 Mute voice';if(muted&&'speechSynthesis'in window)speechSynthesis.cancel();note(muted?'Voice playback muted.':'Voice playback enabled.')});
-$('#end').addEventListener('click',()=>{active=false;if(recognition&&listening)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();orb.classList.remove('talking');$('#start').disabled=false;$('#end').disabled=true;$('#mic').disabled=true;$('#send').disabled=true;$('#mute').disabled=true;state('Call ended');line('SYSTEM','Call ended. Start another call whenever you want.');});
+const $=id=>document.getElementById(id);
+let character='Maya',pc=null,stream=null,channel=null,active=false,muted=false,transcriptBuffer='';
+const transcript=$('transcript'),audio=$('remoteAudio'),orb=$('orb');
+function status(s){$('state').textContent=s}
+function notice(s){$('notice').textContent=s}
+function addLine(who,msg){const d=document.createElement('div');d.className='line';const b=document.createElement('b');b.textContent=who;const t=document.createElement('span');t.textContent=msg;d.append(b,t);transcript.append(d);transcript.scrollTop=transcript.scrollHeight}
+function setBusy(on){$('start').disabled=on;$('end').disabled=!active;$('mute').disabled=!active}
+function waitForIce(peer){return new Promise((resolve,reject)=>{if(peer.iceGatheringState==='complete')return resolve();const timeout=setTimeout(()=>reject(new Error('Network setup timed out. Please try again.')),15000);function check(){if(peer.iceGatheringState==='complete'){clearTimeout(timeout);peer.removeEventListener('icegatheringstatechange',check);resolve()}}peer.addEventListener('icegatheringstatechange',check)})}
+function cleanup(){active=false;muted=false;if(channel){try{channel.close()}catch(_){}channel=null}if(pc){try{pc.close()}catch(_){}pc=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}audio.srcObject=null;orb.classList.remove('talking');$('mute').textContent='🎙 Mute microphone';$('mute').disabled=true;$('end').disabled=true;$('start').disabled=false;status('Call ended')}
+function handleEvent(event){let data;try{data=JSON.parse(event.data)}catch(_){return}
+if(data.type==='input_audio_buffer.speech_started'){status('Listening to you…');}
+if(data.type==='input_audio_buffer.speech_stopped'){status(character+' is thinking…');}
+if(data.type==='conversation.item.input_audio_transcription.completed'&&data.transcript){addLine('YOU',data.transcript)}
+if(data.type==='response.output_audio_transcript.delta'){transcriptBuffer+=data.delta||'';status(character+' is speaking…');orb.classList.add('talking')}
+if(data.type==='response.output_audio_transcript.done'){if(transcriptBuffer.trim())addLine(character,transcriptBuffer.trim());transcriptBuffer='';}
+if(data.type==='response.done'){orb.classList.remove('talking');status('Connected — speak naturally');}
+if(data.type==='error'){const msg=data.error&&data.error.message?data.error.message:'Realtime session error';notice(msg);status('Connection error')}
+}
+async function startCall(){if(active)return;let apiKey=$('apiKey').value.trim();if(!apiKey){notice('Please enter your API key first.');$('apiKey').focus();return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.RTCPeerConnection){notice('This browser cannot start a WebRTC microphone call. Try a current Chrome or Edge browser over HTTPS.');return}
+$('start').disabled=true;notice('Requesting microphone permission…');status('Connecting…');
+try{
+stream=await navigator.mediaDevices.getUserMedia({audio:true});
+pc=new RTCPeerConnection();
+pc.ontrack=e=>{audio.srcObject=e.streams[0];audio.play().catch(()=>notice('Tap the page once if your browser blocks audio playback.'))};
+pc.onconnectionstatechange=()=>{if(!pc)return;if(pc.connectionState==='connected'){active=true;status('Connected — speak naturally');notice('Live call connected. Speak whenever you are ready.');$('end').disabled=false;$('mute').disabled=false}else if(['failed','disconnected'].includes(pc.connectionState)){notice('The voice connection was interrupted. You can end the call and retry.')}};
+stream.getTracks().forEach(track=>pc.addTrack(track,stream));
+channel=pc.createDataChannel('oai-events');channel.addEventListener('open',()=>{if(active)status('Connected — speak naturally')});channel.addEventListener('message',handleEvent);
+const response=await fetch('/api/realtime-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apiKey,character})});
+apiKey='';$('apiKey').value='';
+const tokenData=await response.json().catch(()=>({}));
+if(!response.ok||!tokenData.value)throw new Error(tokenData.error||'Could not create a voice session. Check the API key and deployment.');
+const offer=await pc.createOffer();await pc.setLocalDescription(offer);await waitForIce(pc);
+const sdpResponse=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',headers:{Authorization:'Bearer '+tokenData.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
+const answer=await sdpResponse.text();if(!sdpResponse.ok)throw new Error('Realtime connection rejected (HTTP '+sdpResponse.status+'). Check API access and try again.');
+await pc.setRemoteDescription({type:'answer',sdp:answer});
+active=true;$('end').disabled=false;$('mute').disabled=false;notice('Call is starting. You can speak naturally without pressing the microphone button.');status('Finishing connection…');addLine('SYSTEM','Connecting to '+character+'…');
+}catch(error){notice(error.message||'Could not start the call.');cleanup();}finally{apiKey='';$('apiKey').value='';}
+}
+document.querySelectorAll('.person').forEach(button=>button.addEventListener('click',()=>{if(active||$('start').disabled)return;document.querySelectorAll('.person').forEach(b=>b.classList.remove('active'));button.classList.add('active');character=button.dataset.person;$('personName').textContent=character;transcript.innerHTML='';addLine('SYSTEM','You selected '+character+'. Enter your API key and press Start call.');}));
+$('start').addEventListener('click',startCall);
+$('mute').addEventListener('click',()=>{if(!stream)return;muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);$('mute').textContent=muted?'🔊 Unmute microphone':'🎙 Mute microphone';notice(muted?'Your microphone is muted.':'Your microphone is on.')});
+$('end').addEventListener('click',()=>{if(channel&&channel.readyState==='open'){try{channel.send(JSON.stringify({type:'session.close'}))}catch(_){}}cleanup();addLine('SYSTEM','Call ended. Start a new call whenever you are ready.')});
+window.addEventListener('beforeunload',cleanup);
 })();
 </script></body></html>
