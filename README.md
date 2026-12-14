@@ -1,44 +1,29 @@
-# Abdullah AI
+# Speak English with AI
 
-**Abdullah AI** is a browser-based AI chat product by **ABDULLAH TECHNOLOGIES**. This repository contains an early product build, not a finished commercial service.
+A voice-first English speaking practice app by **ABDULLAH TECHNOLOGIES**.
 
-## What's included
+## Current build
 
-- Responsive Arabic-first chat interface with an English language toggle.
-- Conversation history saved in the current browser, with search, delete, copy, and text export.
-- Server-side AI endpoint at \`api/chat.js\`.
-- API key kept in the hosting environment, never in browser code or Git.
-- Basic request validation, message-size limits, output limits, and request timeout handling.
-- App icon and web app manifest.
+- Character selection: Maya, Lina, and Abdullah.
+- A dedicated **Start call** button.
+- Browser microphone capture and AI audio playback using WebRTC.
+- Short-lived Realtime client credentials created by `api/realtime-token.js`.
+- The API key field is cleared after the token request; the app does not save the key in local storage.
 
-## Run and deploy
+## Hosting
 
-This project uses a Vercel-style serverless Node.js function. Opening \`index.html\` directly as a local file will show the interface, but the AI endpoint will not run.
+This project requires a Node.js serverless runtime for the `/api/realtime-token` endpoint. **GitHub Pages alone cannot run this API route.**
 
-1. Import this repository into a Vercel project.
-2. In the project environment settings, add \`OPENAI_API_KEY\` as a secret environment variable.
-3. Optionally set \`OPENAI_MODEL\` to a model enabled for the API account. The current default is \`gpt-6-luna\`.
-4. Optionally set \`OPENAI_MAX_OUTPUT_TOKENS\` to a value from 200 to 1500. The default is 900.
-5. Deploy and test the chat endpoint on the deployed domain.
+Deploy the repository/branch to a serverless host that supports Node.js functions (for example, Vercel). After deployment, open the deployed app over HTTPS and test microphone permission and Realtime API access.
 
-The project owner must create and manage the API key privately. Never paste it into chat, browser code, screenshots, or GitHub. If the developer is under 18, a parent or guardian must handle the API account, billing, and secret key.
+## API key and safety
 
-## Data and product limitations
+- Never commit an API key to GitHub or put it in source code.
+- Do not paste API keys into chat or screenshots.
+- The visitor-provided key is sent to this app's server only to create a short-lived Realtime client secret. The server must not log or store it.
+- API usage may incur charges. A parent or guardian must manage the API account, billing, and secret key for a developer under 18.
+- Do not publish this as an unlimited public service. Add authentication, rate limits, abuse prevention, privacy terms, and usage controls before public release.
 
-- Chat history is stored in the visitor's browser using local storage. It is not an account-based sync service and is not available on another device.
-- Messages submitted for a response are sent to the configured AI provider. Do not enter passwords, payment information, or sensitive personal details.
-- API usage may incur charges. Set a budget/usage limit and monitor usage before enabling the service for anyone else.
-- The endpoint has request-size and timeout safeguards, but it does **not** yet have production-grade authentication, persistent rate limiting, user accounts, or per-user quotas. Do not advertise it as a public, unlimited service.
-- Before accepting customers or selling access, add an independently reviewed privacy notice and terms, abuse prevention, durable rate limiting, account/security controls, backup and deletion workflows, and operational monitoring. Confirm you have the rights to all code, branding, and assets being transferred.
+## Important status
 
-## Manual release checklist
-
-- [ ] Set a valid API key in the hosting environment (never in Git).
-- [ ] Confirm the selected model is enabled for that API account.
-- [ ] Test a short Arabic prompt and a short English prompt.
-- [ ] Test missing-key, invalid-request, and provider-limit error messages.
-- [ ] Check the layout on a phone and desktop.
-- [ ] Confirm local chat deletion and export work as expected.
-- [ ] Add authentication and persistent rate limiting before any public launch.
-
-This project is a work in progress. A polished interface alone does not establish commercial readiness or guarantee sales.
+The interface and browser WebRTC flow are committed on the `rebuild/speak-english-ai` branch. A successful GitHub commit does **not** mean the hosted app or a real voice call has been tested. Deployment and end-to-end testing are still required.
